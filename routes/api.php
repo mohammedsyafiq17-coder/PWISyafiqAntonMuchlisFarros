@@ -21,3 +21,4 @@ Route::apiResource('categories', CategoryApiController::class);
 Route::post('/scores', [GameApiController::class, 'storeScore']);
 Route::get('/player/progress', [GameApiController::class, 'playerProgress']);
 Route::get('/leaderboard', [GameApiController::class, 'leaderboard']);
+Route::get('/stories', [GameApiController::class, 'stories']);
