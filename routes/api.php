@@ -4,6 +4,7 @@ use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Route;
 use App\Http\Controllers\Api\ProductApiController;
 use App\Http\Controllers\Api\CategoryApiController;
+use App\Http\Controllers\Api\GameApiController;
 
 // 1. Endpoint sederhana untuk memastikan REST API berjalan
 Route::get('/test', function () {
@@ -17,4 +18,6 @@ Route::get('/test', function () {
 Route::apiResource('products', ProductApiController::class);
 Route::apiResource('categories', CategoryApiController::class);
 
-
+Route::post('/scores', [GameApiController::class, 'storeScore']);
+Route::get('/player/progress', [GameApiController::class, 'playerProgress']);
+Route::get('/leaderboard', [GameApiController::class, 'leaderboard']);

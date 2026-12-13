@@ -40,5 +40,7 @@ Route::delete('/product/{id}', [ProductController::class, 'destroy']);
 // membuat routing menggunakan resource controller untuk kategori produk (dibuat pada B.3)
 Route::resource('/category', CategoryController::class);
 
+use App\Http\Controllers\HomeController;
 
+Route::get('/', [HomeController::class, 'index'])->name('home');
 
