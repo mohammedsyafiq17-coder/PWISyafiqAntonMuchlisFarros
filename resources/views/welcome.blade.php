@@ -4,295 +4,379 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Petualangan Otot Raka & Naya — Buku Edukasi AR</title>
+    <meta name="description" content="Buku cerita interaktif AR: scan halaman buku Raka & Naya, kenali otot tubuh dalam 3D, lalu jawab kuis bersama Pita Otot.">
     <script src="https://cdn.tailwindcss.com"></script>
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Nunito:wght@600;700;800&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Nunito:wght@600;700;800;900&display=swap" rel="stylesheet">
     <style>
+        :root {
+            --cream: #F5E3CC;
+            --paper: #FFFDF8;
+            --ink: #3A2418;
+            --ink-soft: #8C6A4A;
+            --red: #D9473F;
+            --red-dark: #9E2B25;
+            --gold: #F5B82E;
+            --gold-dark: #C98A12;
+            --green: #6DBE4B;
+            --green-dark: #4A8F2F;
+            --lip: #E3CBAE;
+        }
         body {
             font-family: 'Nunito', sans-serif;
-            background-color: #F7E5D0;
-            color: #2B2118;
+            color: var(--ink);
+            background-color: var(--cream);
             background-image:
-                radial-gradient(circle at 15% 20%, rgba(255, 255, 255, 0.55) 0%, transparent 25%),
-                radial-gradient(circle at 85% 30%, rgba(255, 255, 255, 0.45) 0%, transparent 28%),
-                radial-gradient(#E3C6A8 1.5px, transparent 1.5px);
-            background-size: 100% 100%, 100% 100%, 26px 26px;
+                radial-gradient(ellipse 520px 380px at 8% 12%, rgba(239, 201, 166, .75), transparent 70%),
+                radial-gradient(ellipse 600px 420px at 92% 38%, rgba(239, 201, 166, .6), transparent 70%),
+                radial-gradient(ellipse 520px 380px at 20% 78%, rgba(255, 253, 248, .55), transparent 70%),
+                radial-gradient(ellipse 560px 400px at 85% 92%, rgba(239, 201, 166, .55), transparent 70%);
+            background-attachment: fixed;
         }
-        h1, h2, h3, .font-storybook {
-            font-family: 'Fredoka', sans-serif;
+        h1, h2, h3, .font-fun { font-family: 'Fredoka', sans-serif; }
+
+        /* ---------- Tombol tebal ala buku anak (sama seperti di aplikasi) ---------- */
+        .btn {
+            display: inline-flex; align-items: center; justify-content: center; gap: .55rem;
+            font-family: 'Fredoka', sans-serif; font-weight: 600;
+            border-radius: 9999px; padding: .85rem 1.7rem;
+            box-shadow: 0 6px 0 var(--btn-lip);
+            transition: transform .12s ease, box-shadow .12s ease, filter .12s ease;
+            user-select: none;
         }
-        /* Gaya Awan Putih Lembut seperti di Halaman Buku Canva */
-        .story-cloud {
-            background: rgba(255, 252, 248, 0.94);
-            border: 3px solid #E8C9A8;
-            box-shadow: 0 10px 25px rgba(139, 90, 43, 0.12), inset 0 -4px 0 #F2DEC8;
+        .btn:hover { filter: brightness(1.04); transform: translateY(-1px); box-shadow: 0 7px 0 var(--btn-lip); }
+        .btn:active { transform: translateY(5px); box-shadow: 0 1px 0 var(--btn-lip); }
+        .btn-red   { background: var(--red);   color: #fff; --btn-lip: var(--red-dark); text-shadow: 0 2px 0 rgba(120, 30, 25, .35); }
+        .btn-gold  { background: var(--gold);  color: var(--ink); --btn-lip: var(--gold-dark); }
+        .btn-white { background: var(--paper); color: var(--red-dark); --btn-lip: var(--lip); }
+
+        /* ---------- Kartu & awan ---------- */
+        .card {
+            background: var(--paper);
+            border-radius: 28px;
+            box-shadow: 0 8px 0 var(--lip), 0 22px 40px -18px rgba(120, 70, 30, .35);
         }
-        .storybook-card {
-            background: #FFFDF9;
-            border: 3px solid #3B2B1E;
-            box-shadow: 0 6px 0 #3B2B1E;
-            transition: transform 0.15s ease, box-shadow 0.15s ease;
+        .cloud { position: relative; }
+        .cloud::before {
+            content: ''; position: absolute; left: 7%; right: 7%; top: -38px; height: 60px; pointer-events: none;
+            background:
+                radial-gradient(circle at 10% 100%, var(--paper) 28px, transparent 29px),
+                radial-gradient(circle at 30% 100%, var(--paper) 44px, transparent 45px),
+                radial-gradient(circle at 52% 100%, var(--paper) 54px, transparent 55px),
+                radial-gradient(circle at 74% 100%, var(--paper) 42px, transparent 43px),
+                radial-gradient(circle at 92% 100%, var(--paper) 28px, transparent 29px);
         }
-        .storybook-card:hover {
-            transform: translateY(-2px);
-            box-shadow: 0 8px 0 #3B2B1E;
+        .chip {
+            display: inline-flex; align-items: center; gap: .4rem;
+            border-radius: 9999px; padding: .35rem 1rem;
+            font-weight: 900; font-size: .78rem; letter-spacing: .04em;
+            box-shadow: 0 4px 0 var(--chip-lip);
         }
-        .storybook-btn {
-            border: 3px solid #3B2B1E;
-            box-shadow: 0 4px 0 #3B2B1E;
-            transition: all 0.12s ease;
+        .chip-red   { background: var(--red);   color: #fff;        --chip-lip: var(--red-dark); }
+        .chip-gold  { background: var(--gold);  color: var(--ink);  --chip-lip: var(--gold-dark); }
+        .chip-green { background: var(--green); color: #fff;        --chip-lip: var(--green-dark); }
+
+        /* Tepi tirai bergelombang di bawah navbar */
+        .valance {
+            height: 22px;
+            background: radial-gradient(circle at 50% 0, var(--red) 15px, transparent 16px) 0 0 / 34px 22px repeat-x;
+            filter: drop-shadow(0 4px 0 rgba(158, 43, 37, .35));
         }
-        .storybook-btn:active {
-            transform: translateY(3px);
-            box-shadow: 0 1px 0 #3B2B1E;
+        .valance-up {
+            height: 22px;
+            background: radial-gradient(circle at 50% 100%, var(--red) 15px, transparent 16px) 0 0 / 34px 22px repeat-x;
         }
-        /* Dekorasi Tirai Atas seperti di Buku Cerita */
-        .curtain-banner {
-            background: linear-gradient(180deg, #D96B58 0%, #C85644 100%);
-            border-bottom: 4px solid #3B2B1E;
-        }
+
+        /* Animasi lembut */
+        @keyframes bob { 0%, 100% { transform: translateY(0) rotate(-1deg); } 50% { transform: translateY(-12px) rotate(1.5deg); } }
+        @keyframes floaty { 0%, 100% { transform: translateY(0) rotate(var(--r, 0deg)); } 50% { transform: translateY(-8px) rotate(var(--r, 0deg)); } }
+        .bob { animation: bob 3.4s ease-in-out infinite; }
+        .floaty { animation: floaty 4s ease-in-out infinite; }
+        @media (prefers-reduced-motion: reduce) { .bob, .floaty { animation: none; } }
+
+        .gallery { scroll-snap-type: x mandatory; scrollbar-width: thin; scrollbar-color: var(--lip) transparent; }
+        .gallery > * { scroll-snap-align: center; }
     </style>
 </head>
 <body class="min-h-screen flex flex-col">
 
-    <!-- NAVBAR BERTEMA TIRAI PANGGUNG BUKU -->
-    <header class="sticky top-0 z-40 curtain-banner text-white shadow-md">
-        <div class="max-w-6xl mx-auto px-4 sm:px-6 h-20 flex items-center justify-between">
-            <a href="#" class="flex items-center gap-3">
-                <span class="w-11 h-11 rounded-full bg-[#FFF3D6] text-[#D96B58] border-[3px] border-[#3B2B1E] flex items-center justify-center font-storybook text-xl shadow-[0_3px_0_#3B2B1E]">
-                    🦴
-                </span>
-                <div>
-                    <span class="font-storybook text-xl sm:text-2xl tracking-wide block leading-none">
-                        ANATOMI OTOT
+    {{-- ======================= NAVBAR ======================= --}}
+    <header class="sticky top-0 z-40">
+        <div class="bg-[#FFFDF8]/90 backdrop-blur">
+            <div class="max-w-6xl mx-auto px-4 sm:px-6 h-20 flex items-center justify-between gap-4">
+                <a href="#" class="flex items-center gap-3">
+                    <span class="w-12 h-12 rounded-2xl bg-[#D9473F] shadow-[0_4px_0_#9E2B25] flex items-center justify-center overflow-hidden">
+                        <img src="{{ asset('images/pita-otot-wave.png') }}" alt="" class="w-11 h-11 object-contain translate-y-1" onerror="this.replaceWith('💪')">
                     </span>
-                    <span class="text-xs font-bold text-[#FFE8CC]">Petualangan Raka & Naya</span>
-                </div>
-            </a>
+                    <span class="leading-none">
+                        <span class="font-fun text-xl sm:text-2xl text-[#D9473F] block">Anatomi Otot</span>
+                        <span class="hidden sm:block text-xs font-extrabold text-[#8C6A4A]">Petualangan Raka & Naya</span>
+                    </span>
+                </a>
 
-            <nav class="hidden md:flex items-center gap-8 font-extrabold text-sm lg:text-base text-[#FFF8F0]">
-                <a href="#tentang" class="hover:text-[#FFD166] transition">Cerita Buku</a>
-                <a href="#how-to-play" class="hover:text-[#FFD166] transition">How to Play</a>
-                <a href="#leaderboard" class="hover:text-[#FFD166] transition">Leaderboard Skor</a>
-            </nav>
+                <nav class="hidden md:flex items-center gap-1 font-extrabold text-[#5C4633]">
+                    <a href="#buku" class="px-4 py-2 rounded-full hover:bg-[#F5E3CC] transition">Cerita Buku</a>
+                    <a href="#cara-bermain" class="px-4 py-2 rounded-full hover:bg-[#F5E3CC] transition">Cara Bermain</a>
+                    <a href="#leaderboard" class="px-4 py-2 rounded-full hover:bg-[#F5E3CC] transition">Papan Juara</a>
+                </nav>
 
-            <a href="#leaderboard" class="storybook-btn bg-[#FFD166] text-[#3B2B1E] font-storybook px-5 py-2 rounded-full text-sm sm:text-base">
-                🏆 Papan Skor
-            </a>
+                <a href="#leaderboard" class="btn btn-gold !py-2.5 !px-5 text-sm sm:text-base whitespace-nowrap">🏆 <span class="hidden sm:inline">Papan</span> Skor</a>
+            </div>
         </div>
+        <div class="valance"></div>
     </header>
 
-    <!-- HERO SECTION DENGAN NUANSA AWAN & ILUSTRASI RAKA-NAYA -->
-    <section id="tentang" class="max-w-6xl mx-auto px-4 sm:px-6 pt-10 pb-12">
-        <div class="story-cloud rounded-[40px] p-6 sm:p-10 relative overflow-hidden">
-            <!-- Ornamen Melayang khas halaman buku -->
-            <div class="flex items-center justify-between text-2xl sm:text-3xl mb-4 opacity-85 select-none">
-                <span>🦴 ✨ 🍂</span>
-                <span>❤️ ✨ 🦴</span>
+    <main class="flex-1">
+
+        {{-- ======================= HERO ======================= --}}
+        <section class="relative max-w-6xl mx-auto px-4 sm:px-6 pt-10 sm:pt-14 pb-16">
+            {{-- Stiker melayang --}}
+            <div aria-hidden="true" class="pointer-events-none select-none">
+                <span class="floaty absolute left-2 top-6 text-3xl" style="--r:-18deg">🦴</span>
+                <span class="floaty absolute right-6 top-2 text-2xl" style="animation-delay:.8s">✨</span>
+                <span class="floaty absolute left-[46%] bottom-6 text-2xl" style="animation-delay:1.4s">❤️</span>
             </div>
 
-            <div class="grid lg:grid-cols-12 gap-8 items-center">
-                <div class="lg:col-span-6 space-y-5">
-                    <span class="inline-block bg-[#FCE3C5] text-[#8C4A19] font-extrabold text-xs sm:text-sm px-4 py-1.5 rounded-full border-2 border-[#3B2B1E]">
-                        📖 Buku Interaktif Augmented Reality • Kelompok 41
-                    </span>
-                    <h1 class="font-storybook text-4xl sm:text-5xl lg:text-6xl text-[#3B2B1E] leading-tight">
-                        Ayo Jelajahi Cara Kerja <span class="text-[#D96B58]">Otot Tubuh</span> Bersama Raka & Naya!
+            <div class="grid lg:grid-cols-12 gap-10 lg:gap-8 items-center">
+                <div class="lg:col-span-6 space-y-6 relative z-10">
+                    <span class="chip chip-gold">📖 BUKU INTERAKTIF AR • KELOMPOK 41</span>
+
+                    <h1 class="font-fun text-4xl sm:text-5xl lg:text-[3.6rem] leading-[1.08] text-[#3A2418]">
+                        Ayo jelajahi cara kerja
+                        <span class="relative inline-block text-[#D9473F]">
+                            otot tubuh
+                            <svg class="absolute left-0 -bottom-2 w-full h-3" viewBox="0 0 200 12" preserveAspectRatio="none" aria-hidden="true">
+                                <path d="M3 8 C 40 2, 70 12, 105 6 S 170 2, 197 7" fill="none" stroke="#F5B82E" stroke-width="5" stroke-linecap="round"/>
+                            </svg>
+                        </span>
+                        bersama Raka & Naya!
                     </h1>
-                    <p class="text-[#5C4633] text-base sm:text-lg font-bold leading-relaxed">
-                        Arahkan kamera aplikasi <strong>Anatomi Otot</strong> di Android ke halaman buku cerita untuk melihat animasi 3D otot berkontraksi dan berelaksasi secara langsung!
+
+                    <p class="text-[#5C4633] text-base sm:text-lg font-bold leading-relaxed max-w-xl">
+                        Arahkan kamera aplikasi <strong class="text-[#3A2418]">Anatomi Otot</strong> ke QR di halaman buku cerita.
+                        Otot 3D akan muncul, bisa diputar, dan setiap bagiannya bisa diketuk untuk mengenal namanya.
+                        Setelah itu, uji pemahamanmu lewat kuis bersama <strong class="text-[#D9473F]">Pita Otot</strong>!
                     </p>
 
                     <div class="flex flex-wrap gap-4 pt-1">
-                        <a href="#how-to-play" class="storybook-btn bg-[#D96B58] text-white font-storybook px-7 py-3.5 rounded-full text-lg">
-                            🎮 Cara Bermain
-                        </a>
-                        <a href="#leaderboard" class="storybook-btn bg-[#68B984] text-white font-storybook px-7 py-3.5 rounded-full text-lg">
-                            ⭐ Lihat Semua Skor
-                        </a>
+                        <a href="#cara-bermain" class="btn btn-red text-lg">🎮 Cara Bermain</a>
+                        <a href="#leaderboard" class="btn btn-white text-lg">⭐ Lihat Skor</a>
                     </div>
 
-                    <!-- Statistik Database Live -->
-                    <div class="grid grid-cols-3 gap-3 pt-3">
-                        <div class="bg-[#FFF7EC] rounded-2xl p-3 border-2 border-[#3B2B1E] text-center">
-                            <div class="font-storybook text-2xl sm:text-3xl text-[#D96B58]">{{ $stats['total_players'] }}</div>
-                            <div class="text-xs font-extrabold text-[#6E5641]">Penjelajah</div>
-                        </div>
-                        <div class="bg-[#EEF7F0] rounded-2xl p-3 border-2 border-[#3B2B1E] text-center">
-                            <div class="font-storybook text-2xl sm:text-3xl text-[#3D9960]">{{ $stats['total_sessions'] }}</div>
-                            <div class="text-xs font-extrabold text-[#6E5641]">Sesi Scan AR</div>
-                        </div>
-                        <div class="bg-[#FFF4D2] rounded-2xl p-3 border-2 border-[#3B2B1E] text-center">
-                            <div class="font-storybook text-2xl sm:text-3xl text-[#D9821E]">{{ $stats['highest_score'] }}</div>
-                            <div class="text-xs font-extrabold text-[#6E5641]">Skor Tertinggi</div>
-                        </div>
+                    {{-- Statistik dari database --}}
+                    <div class="grid grid-cols-3 gap-3 sm:gap-4 pt-3 max-w-xl">
+                        @foreach ([
+                            ['👦', $stats['total_players'], 'Penjelajah', '#D9473F'],
+                            ['📷', $stats['total_sessions'], 'Sesi Bermain', '#4A8F2F'],
+                            ['⭐', number_format($stats['highest_score']), 'Skor Tertinggi', '#C98A12'],
+                        ] as [$icon, $value, $label, $color])
+                            <div class="card !rounded-3xl px-3 py-4 text-center">
+                                <div class="w-10 h-10 mx-auto rounded-full bg-[#F5E3CC] flex items-center justify-center text-xl mb-1">{{ $icon }}</div>
+                                <div class="font-fun text-2xl sm:text-3xl" style="color: {{ $color }}">{{ $value }}</div>
+                                <div class="text-[11px] sm:text-xs font-extrabold text-[#8C6A4A]">{{ $label }}</div>
+                            </div>
+                        @endforeach
                     </div>
                 </div>
 
-                <!-- Preview Halaman Buku Raka & Naya -->
-                <div class="lg:col-span-6">
-                    <div class="storybook-card rounded-[32px] overflow-hidden bg-[#F4DEC7] p-2">
-                        <img src="{{ asset('images/story-5.png') }}"
-                             onerror="this.style.display='none'"
-                             alt="Ilustrasi Buku Raka dan Naya"
-                             class="w-full h-auto rounded-[24px] object-cover">
-                        <div class="p-4 text-center">
-                            <p class="font-storybook text-lg text-[#3B2B1E]">
-                                "Minum air putih, makan buah segar, dan peregangan ringan membuat otot kembali rileks!"
+                {{-- Ilustrasi: halaman buku + Pita Otot --}}
+                <div class="lg:col-span-6 relative">
+                    <div class="absolute inset-6 rounded-full bg-[#FFFDF8]/70 blur-3xl" aria-hidden="true"></div>
+
+                    <div class="relative card p-3 rotate-[2.5deg] max-w-lg mx-auto">
+                        <img src="{{ asset('images/story-5.png') }}" alt="Halaman buku Raka dan Naya"
+                             class="w-full h-auto rounded-[20px]" onerror="this.closest('.card').style.display='none'">
+                        <span class="chip chip-red absolute -top-3 right-6">HALAMAN 5</span>
+                    </div>
+
+                    <div class="relative -mt-24 sm:-mt-28 flex items-end gap-2 max-w-lg mx-auto">
+                        <img src="{{ asset('images/pita-otot-wave.png') }}" alt="Pita Otot melambai"
+                             class="bob w-36 sm:w-44 drop-shadow-[0_10px_8px_rgba(120,70,30,.25)] -ml-2 sm:-ml-6" onerror="this.style.display='none'">
+                        <div class="card cloud px-5 py-4 mb-6 max-w-[16rem]">
+                            <p class="font-fun text-base sm:text-lg leading-snug">
+                                Halo! Aku <span class="text-[#D9473F]">Pita Otot</span>. Yuk kenalan sama otot-otot di tubuhmu!
                             </p>
                         </div>
                     </div>
                 </div>
             </div>
-        </div>
-    </section>
+        </section>
 
-    <!-- HOW TO PLAY APLIKASI -->
-    <section id="how-to-play" class="max-w-6xl mx-auto px-4 sm:px-6 py-10">
-        <div class="text-center mb-10">
-            <span class="inline-block bg-[#68B984] text-white font-storybook px-5 py-1.5 rounded-full border-2 border-[#3B2B1E] text-sm mb-3">
-                PANDUAN BERMAIN APLIKASI AR
-            </span>
-            <h2 class="font-storybook text-3xl sm:text-5xl text-[#3B2B1E]">
-                How to Play <span class="text-[#D96B58]">Anatomi Otot</span>
-            </h2>
-            <p class="font-bold text-[#6E5641] mt-2">Ikuti 4 langkah mudah untuk memulai petualangan scan bukumu</p>
-        </div>
-
-        <div class="grid sm:grid-cols-2 lg:grid-cols-4 gap-6">
-            <div class="storybook-card rounded-3xl p-6 flex flex-col justify-between bg-[#FFFDF9]">
-                <div>
-                    <div class="w-12 h-12 rounded-2xl bg-[#D96B58] text-white font-storybook text-2xl flex items-center justify-center border-[3px] border-[#3B2B1E] mb-4">1</div>
-                    <h3 class="font-storybook text-2xl mb-2 text-[#3B2B1E]">Masukkan Namamu</h3>
-                    <p class="text-sm font-bold text-[#5C4633]">Buka aplikasi Unity Anatomi Otot di Android dan ketik nama petualangmu pada kolom nama di halaman utama.</p>
-                </div>
-                <div class="mt-5 text-3xl">✏️</div>
+        {{-- ======================= CERITA BUKU ======================= --}}
+        <section id="buku" class="scroll-mt-28 max-w-6xl mx-auto px-4 sm:px-6 py-10">
+            <div class="text-center mb-8">
+                <span class="chip chip-red">📚 ISI BUKU</span>
+                <h2 class="font-fun text-3xl sm:text-5xl mt-4">Intip halaman buku <span class="text-[#D9473F]">Raka & Naya</span></h2>
+                <p class="font-bold text-[#8C6A4A] mt-2">Belajar tentang kontraksi, relaksasi, dan cara merawat otot lewat cerita sehari-hari.</p>
             </div>
 
-            <div class="storybook-card rounded-3xl p-6 flex flex-col justify-between bg-[#FFFDF9]">
-                <div>
-                    <div class="w-12 h-12 rounded-2xl bg-[#FFD166] text-[#3B2B1E] font-storybook text-2xl flex items-center justify-center border-[3px] border-[#3B2B1E] mb-4">2</div>
-                    <h3 class="font-storybook text-2xl mb-2 text-[#3B2B1E]">Pilih Bab Buku</h3>
-                    <p class="text-sm font-bold text-[#5C4633]">Pilih <strong>Daftar Cerita</strong> atau langsung tekan <strong>Mulai Scan AR</strong> sesuai halaman buku Raka & Naya.</p>
-                </div>
-                <div class="mt-5 text-3xl">📖</div>
+            <div class="gallery flex gap-6 overflow-x-auto pb-8 pt-2 px-1">
+                @foreach ([1, 2, 3, 4, 5] as $page)
+                    <figure class="card p-3 shrink-0 w-[78%] sm:w-[46%] lg:w-[31%] {{ $page % 2 ? 'rotate-[-1.2deg]' : 'rotate-[1.2deg]' }}">
+                        <img src="{{ asset('images/story-' . $page . '.png') }}" alt="Halaman buku {{ $page }}" loading="lazy"
+                             class="w-full aspect-[4/3] object-cover rounded-[18px] bg-[#F5E3CC]"
+                             onerror="this.closest('figure').style.display='none'">
+                        <figcaption class="flex items-center justify-between px-2 pt-3">
+                            <span class="font-fun text-lg">Halaman {{ $page }}</span>
+                            <span class="text-sm">{{ ['🦵', '💪', '🏃', '😮‍💨', '🍎'][$page - 1] }}</span>
+                        </figcaption>
+                    </figure>
+                @endforeach
+            </div>
+        </section>
+
+        {{-- ======================= CARA BERMAIN ======================= --}}
+        <section id="cara-bermain" class="scroll-mt-28 max-w-6xl mx-auto px-4 sm:px-6 py-12">
+            <div class="text-center mb-14">
+                <span class="chip chip-green">🎮 PANDUAN BERMAIN</span>
+                <h2 class="font-fun text-3xl sm:text-5xl mt-4">Cara bermain <span class="text-[#D9473F]">Anatomi Otot</span></h2>
+                <p class="font-bold text-[#8C6A4A] mt-2">Cukup 3 langkah mudah untuk memulai petualanganmu</p>
             </div>
 
-            <div class="storybook-card rounded-3xl p-6 flex flex-col justify-between bg-[#FFFDF9]">
-                <div>
-                    <div class="w-12 h-12 rounded-2xl bg-[#68B984] text-white font-storybook text-2xl flex items-center justify-center border-[3px] border-[#3B2B1E] mb-4">3</div>
-                    <h3 class="font-storybook text-2xl mb-2 text-[#3B2B1E]">Scan Ilustrasi Buku</h3>
-                    <p class="text-sm font-bold text-[#5C4633]">Arahkan kamera ke gambar otot pada buku hingga model 3D otot muncul dan bergerak di layar.</p>
-                </div>
-                <div class="mt-5 text-3xl">📷</div>
+            @php
+                $steps = [
+                    ['1', 'Masukkan namamu', 'Buka aplikasi Anatomi Otot di Android, lalu tulis nama penjelajahmu di halaman utama.', '✏️', 'chip-red'],
+                    ['2', 'Scan buku & ketuk otot', 'Tekan <strong>Ayo scan buku!</strong> dan arahkan kamera ke QR di buku. Ketuk bagian otot yang berwarna untuk mengenal namanya.', '📷', 'chip-gold'],
+                    ['3', 'Jawab kuis & cek skor', 'Tekan <strong>Ayo jawab kuis!</strong> dan jawab pertanyaan dari Pita Otot. Skormu langsung tersimpan di papan juara!', '🏆', 'chip-green'],
+                ];
+            @endphp
+
+            <div class="grid sm:grid-cols-3 gap-10 sm:gap-6 relative">
+                <div aria-hidden="true" class="hidden sm:block absolute top-[4.2rem] left-[17%] right-[17%] border-t-[4px] border-dashed border-[#E3CBAE]"></div>
+                @foreach ($steps as [$no, $title, $text, $icon, $chip])
+                    <div class="card cloud relative pt-10 px-6 pb-7 text-center">
+                        <span class="chip {{ $chip }} absolute -top-4 left-1/2 -translate-x-1/2 !text-base !px-4 font-fun">Langkah {{ $no }}</span>
+                        <div class="w-20 h-20 mx-auto rounded-full bg-[#F5E3CC] flex items-center justify-center text-4xl mb-4 shadow-[inset_0_-5px_0_#E3CBAE]">{{ $icon }}</div>
+                        <h3 class="font-fun text-2xl mb-2">{{ $title }}</h3>
+                        <p class="text-sm font-bold text-[#5C4633] leading-relaxed">{!! $text !!}</p>
+                    </div>
+                @endforeach
             </div>
+        </section>
 
-            <div class="storybook-card rounded-3xl p-6 flex flex-col justify-between bg-[#FFFDF9]">
-                <div>
-                    <div class="w-12 h-12 rounded-2xl bg-[#5B8FB9] text-white font-storybook text-2xl flex items-center justify-center border-[3px] border-[#3B2B1E] mb-4">4</div>
-                    <h3 class="font-storybook text-2xl mb-2 text-[#3B2B1E]">Simpan & Cek Skor</h3>
-                    <p class="text-sm font-bold text-[#5C4633]">Tekan <strong>Selesai & Lihat Skor</strong>. Skormu otomatis tersimpan ke API dan muncul di papan peringkat bawah!</p>
+        {{-- ======================= PAPAN JUARA ======================= --}}
+        <section id="leaderboard" class="scroll-mt-28 max-w-5xl mx-auto px-4 sm:px-6 py-14">
+            <div class="card cloud px-5 sm:px-10 pt-10 pb-10">
+                <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-8">
+                    <div>
+                        <span class="chip chip-gold">🔄 TERSINKRON DENGAN APLIKASI</span>
+                        <h2 class="font-fun text-3xl sm:text-4xl mt-3">Papan <span class="text-[#D9473F]">Juara</span></h2>
+                        <p class="text-sm font-bold text-[#8C6A4A]">Total skor semua penjelajah dari aplikasi Anatomi Otot</p>
+                    </div>
+                    <button onclick="window.location.reload()" class="btn btn-white !py-2.5 !px-5 text-sm self-start sm:self-auto">🔄 Segarkan</button>
                 </div>
-                <div class="mt-5 text-3xl">🏆</div>
-            </div>
-        </div>
-    </section>
 
-    <!-- LEADERBOARD SEMUA SCORE USER -->
-    <section id="leaderboard" class="max-w-5xl mx-auto px-4 sm:px-6 py-12 w-full flex-1">
-        <div class="storybook-card rounded-[36px] p-6 sm:p-10 bg-[#FFFDF9]">
-            <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4 border-b-[3px] border-[#3B2B1E] pb-6 mb-6">
-                <div>
-                    <span class="inline-block bg-[#FFF4D2] text-[#3B2B1E] font-extrabold text-xs px-3.5 py-1 rounded-full border-2 border-[#3B2B1E] mb-2">
-                        🏆 TERSINKRONISASI DENGAN API UNITY
-                    </span>
-                    <h2 class="font-storybook text-3xl sm:text-4xl text-[#3B2B1E]">
-                        Leaderboard <span class="text-[#D96B58]">Semua Skor Pemain</span>
-                    </h2>
-                </div>
-                <button onclick="window.location.reload()" class="storybook-btn bg-[#FFD166] text-[#3B2B1E] font-storybook px-5 py-2.5 rounded-full text-sm self-start sm:self-auto">
-                    🔄 Segarkan Peringkat
-                </button>
-            </div>
-
-            @if($leaderboard->isEmpty())
-                <div class="bg-[#FFF7EC] border-2 border-dashed border-[#3B2B1E] rounded-2xl p-8 text-center">
-                    <p class="font-storybook text-xl text-[#3B2B1E] mb-1">Belum ada skor yang masuk dari aplikasi!</p>
-                    <p class="text-sm font-bold text-[#6E5641]">Mainkan aplikasi AR Anatomi Otot di ponselmu, lalu selesaikan sesi scan untuk tampil di sini.</p>
-                </div>
-            @else
-                <div class="space-y-3">
-                    @foreach($leaderboard as $index => $player)
-                        @php
-                            $rank = $index + 1;
-                            $badgeStyle = match($rank) {
-                                1 => 'bg-[#FFD166] text-[#3B2B1E]',
-                                2 => 'bg-[#E2E8F0] text-[#3B2B1E]',
-                                3 => 'bg-[#E09F67] text-white',
-                                default => 'bg-[#F7E5D0] text-[#3B2B1E]',
-                            };
-                        @endphp
-                        <div class="flex items-center justify-between p-4 rounded-2xl border-[2.5px] border-[#3B2B1E] {{ $rank === 1 ? 'bg-[#FFF7EC]' : 'bg-white' }}">
-                            <div class="flex items-center gap-4">
-                                <div class="w-11 h-11 rounded-full {{ $badgeStyle }} border-2 border-[#3B2B1E] font-storybook text-lg flex items-center justify-center shrink-0">
-                                    #{{ $rank }}
-                                </div>
-                                <div>
-                                    <div class="font-storybook text-lg sm:text-xl text-[#3B2B1E] flex items-center gap-2">
-                                        {{ $player->player_name }}
-                                        @if($rank === 1) <span>👑</span> @endif
-                                    </div>
-                                    <div class="text-xs font-extrabold text-[#6E5641]">
-                                        {{ $player->total_muscles }} Otot Dipelajari • {{ $player->sessions_played }} Sesi Scan • Terbaik: {{ $player->best_stars }}⭐
-                                    </div>
-                                </div>
-                            </div>
-
-                            <div class="bg-[#68B984] text-white font-storybook px-4 py-1.5 rounded-full border-2 border-[#3B2B1E] text-base sm:text-lg shrink-0">
-                                {{ number_format($player->total_score) }} Poin
-                            </div>
+                @if ($leaderboard->isEmpty())
+                    <div class="rounded-3xl bg-[#FBF1E4] p-8 flex flex-col sm:flex-row items-center gap-6 text-center sm:text-left">
+                        <img src="{{ asset('images/pita-otot-think.png') }}" alt="" class="w-32 bob" onerror="this.style.display='none'">
+                        <div>
+                            <p class="font-fun text-2xl mb-1">Belum ada skor yang masuk!</p>
+                            <p class="font-bold text-[#8C6A4A]">Mainkan aplikasi Anatomi Otot di ponselmu, scan bukunya, lalu selesaikan kuis untuk tampil di sini.</p>
                         </div>
-                    @endforeach
-                </div>
-            @endif
+                    </div>
+                @else
+                    @php
+                        $top = $leaderboard->take(3)->values();
+                        $rest = $leaderboard->slice(3)->values();
+                        $podiumOrder = array_values(array_filter([1, 0, 2], fn ($i) => $i < $top->count()));
+                        $medal = [
+                            0 => ['🥇', 'bg-[#F5B82E]', 'shadow-[0_6px_0_#C98A12]', 'h-36 sm:h-44'],
+                            1 => ['🥈', 'bg-[#DCD6CF]', 'shadow-[0_6px_0_#B3AAA0]', 'h-24 sm:h-32'],
+                            2 => ['🥉', 'bg-[#E3A877]', 'shadow-[0_6px_0_#B97A48]', 'h-20 sm:h-24'],
+                        ];
+                    @endphp
 
-            <!-- Riwayat Skor Per Sesi -->
-            @if($recentHistories->isNotEmpty())
-                <div class="mt-10 pt-6 border-t-2 border-dashed border-[#D8BFA5]">
-                    <h3 class="font-storybook text-xl text-[#3B2B1E] mb-4">🕒 Riwayat Skor Terbaru</h3>
-                    <div class="overflow-x-auto">
-                        <table class="w-full text-left text-sm">
-                            <thead>
-                                <tr class="border-b-2 border-[#3B2B1E] text-[#6E5641]">
-                                    <th class="py-2 pr-4">Pemain</th>
-                                    <th class="py-2 px-4">Bab</th>
-                                    <th class="py-2 px-4">Skor</th>
-                                    <th class="py-2 px-4">Bintang</th>
-                                    <th class="py-2 pl-4">Waktu</th>
-                                </tr>
-                            </thead>
-                            <tbody class="divide-y divide-[#F0DEC9] font-bold">
-                                @foreach($recentHistories as $row)
-                                    <tr>
-                                        <td class="py-2.5 pr-4">{{ $row->player_name }}</td>
-                                        <td class="py-2.5 px-4">Bab {{ $row->chapter_id }}</td>
-                                        <td class="py-2.5 px-4 text-[#D96B58]">+{{ $row->score }}</td>
-                                        <td class="py-2.5 px-4">{{ str_repeat('⭐', max(1, $row->stars)) }}</td>
-                                        <td class="py-2.5 pl-4 text-[#6E5641] text-xs">{{ $row->created_at->diffForHumans() }}</td>
+                    {{-- Podium 3 besar --}}
+                    <div class="flex items-end justify-center gap-3 sm:gap-6 mb-10">
+                        @foreach ($podiumOrder as $i)
+                            @php $p = $top[$i]; [$emoji, $bg, $lip, $height] = $medal[$i]; @endphp
+                            <div class="flex flex-col items-center w-[31%] max-w-[12rem]">
+                                <div class="relative mb-3">
+                                    @if ($i === 0)
+                                        <span class="absolute -top-7 left-1/2 -translate-x-1/2 text-3xl">👑</span>
+                                    @endif
+                                    <div class="w-16 h-16 sm:w-20 sm:h-20 rounded-full bg-[#FFFDF8] shadow-[0_5px_0_#E3CBAE] flex items-center justify-center font-fun text-2xl sm:text-3xl text-[#D9473F] ring-4 ring-[#F5E3CC]">
+                                        {{ mb_strtoupper(mb_substr($p->player_name, 0, 1)) }}
+                                    </div>
+                                </div>
+                                <div class="font-fun text-base sm:text-lg text-center leading-tight truncate max-w-full">{{ $p->player_name }}</div>
+                                <div class="text-xs font-extrabold text-[#8C6A4A] mb-3">{{ number_format($p->total_score) }} poin</div>
+                                <div class="w-full {{ $height }} {{ $bg }} {{ $lip }} rounded-t-3xl rounded-b-xl flex items-start justify-center pt-3 text-3xl sm:text-4xl">{{ $emoji }}</div>
+                            </div>
+                        @endforeach
+                    </div>
+
+                    {{-- Peringkat berikutnya --}}
+                    @if ($rest->isNotEmpty())
+                        <div class="space-y-3">
+                            @foreach ($rest as $index => $player)
+                                <div class="flex items-center justify-between gap-4 rounded-2xl bg-[#FBF1E4] px-4 py-3">
+                                    <div class="flex items-center gap-4 min-w-0">
+                                        <div class="w-11 h-11 shrink-0 rounded-full bg-[#FFFDF8] shadow-[0_4px_0_#E3CBAE] font-fun text-lg flex items-center justify-center text-[#8C6A4A]">
+                                            {{ $index + 4 }}
+                                        </div>
+                                        <div class="min-w-0">
+                                            <div class="font-fun text-lg truncate">{{ $player->player_name }}</div>
+                                            <div class="text-xs font-extrabold text-[#8C6A4A]">
+                                                {{ $player->total_muscles }} otot • {{ $player->sessions_played }} sesi • terbaik {{ $player->best_stars }}⭐
+                                            </div>
+                                        </div>
+                                    </div>
+                                    <span class="chip chip-green !text-sm shrink-0">{{ number_format($player->total_score) }} poin</span>
+                                </div>
+                            @endforeach
+                        </div>
+                    @endif
+                @endif
+
+                {{-- Riwayat skor terbaru --}}
+                @if ($recentHistories->isNotEmpty())
+                    <div class="mt-10 pt-8 border-t-[3px] border-dashed border-[#E3CBAE]">
+                        <h3 class="font-fun text-2xl mb-4">🕒 Riwayat skor terbaru</h3>
+                        <div class="overflow-x-auto">
+                            <table class="w-full text-left text-sm border-separate border-spacing-y-2">
+                                <thead>
+                                    <tr class="text-[#8C6A4A] text-xs uppercase tracking-wider">
+                                        <th class="px-4 py-1">Pemain</th>
+                                        <th class="px-4 py-1">Skor</th>
+                                        <th class="px-4 py-1">Bintang</th>
+                                        <th class="px-4 py-1 text-right">Waktu</th>
                                     </tr>
-                                @endforeach
-                            </tbody>
-                        </table>
+                                </thead>
+                                <tbody class="font-bold">
+                                    @foreach ($recentHistories as $row)
+                                        <tr class="bg-[#FBF1E4]">
+                                            <td class="px-4 py-3 rounded-l-2xl">{{ $row->player_name }}</td>
+                                            <td class="px-4 py-3 text-[#D9473F]">+{{ $row->score }}</td>
+                                            <td class="px-4 py-3 whitespace-nowrap">{{ str_repeat('⭐', max(1, $row->stars)) }}</td>
+                                            <td class="px-4 py-3 rounded-r-2xl text-right text-[#8C6A4A] text-xs whitespace-nowrap">{{ $row->created_at->locale('id')->diffForHumans() }}</td>
+                                        </tr>
+                                    @endforeach
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+                @endif
+            </div>
+        </section>
+    </main>
+
+    {{-- ======================= FOOTER ======================= --}}
+    <footer class="mt-10">
+        <div class="valance-up"></div>
+        <div class="bg-[#D9473F] text-white">
+            <div class="max-w-6xl mx-auto px-4 sm:px-6 py-8 flex flex-col sm:flex-row items-center justify-between gap-4">
+                <div class="flex items-center gap-4">
+                    <img src="{{ asset('images/pita-otot-celebrate.png') }}" alt="" class="w-16 h-16 object-contain" onerror="this.style.display='none'">
+                    <div>
+                        <p class="font-fun text-xl">Anatomi Otot Raka & Naya</p>
+                        <p class="text-sm font-bold text-[#FFE3DC]">Buku Edukasi AR • Kelompok 41</p>
                     </div>
                 </div>
-            @endif
+                <p class="text-sm font-bold text-[#FFE3DC]">© 2026 Kelompok 41 • kelompok41.pwi2.my.id</p>
+            </div>
         </div>
-    </section>
-
-    <!-- FOOTER -->
-    <footer class="border-t-[3px] border-[#3B2B1E] bg-[#FFFDF9] py-6 text-center text-sm font-extrabold text-[#6E5641]">
-        <p>© 2026 Kelompok 41 — Buku Edukasi AR <span class="text-[#D96B58]">Anatomi Otot Raka & Naya</span> • kelompok41.pwi2.my.id</p>
     </footer>
 
 </body>
