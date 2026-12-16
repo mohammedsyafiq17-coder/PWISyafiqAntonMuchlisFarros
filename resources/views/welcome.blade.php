@@ -67,6 +67,17 @@
                 radial-gradient(circle at 74% 100%, var(--paper) 42px, transparent 43px),
                 radial-gradient(circle at 92% 100%, var(--paper) 28px, transparent 29px);
         }
+        /* Isi kartu awan selalu di atas tonjolan awan, supaya tulisan tidak tertutup */
+        .cloud > * { position: relative; z-index: 1; }
+        /* Versi kecil untuk balon kata */
+        .cloud-sm::before {
+            left: 10%; right: 10%; top: -20px; height: 34px;
+            background:
+                radial-gradient(circle at 15% 100%, var(--paper) 14px, transparent 15px),
+                radial-gradient(circle at 38% 100%, var(--paper) 22px, transparent 23px),
+                radial-gradient(circle at 62% 100%, var(--paper) 26px, transparent 27px),
+                radial-gradient(circle at 85% 100%, var(--paper) 16px, transparent 17px);
+        }
         .chip {
             display: inline-flex; align-items: center; gap: .4rem;
             border-radius: 9999px; padding: .35rem 1rem;
@@ -196,7 +207,7 @@
                         <img src="{{ asset('images/pita-otot-wave.png') }}" alt="Pita Otot melambai"
                              class="bob shrink-0 w-32 h-32 sm:w-48 sm:h-48 object-cover -ml-3 sm:-ml-10 drop-shadow-[0_10px_8px_rgba(120,70,30,.25)]"
                              onerror="this.style.display='none'">
-                        <div class="card cloud px-5 py-3 mb-1 max-w-[16rem] -rotate-1">
+                        <div class="card cloud cloud-sm px-5 pt-4 pb-3 mb-1 max-w-[16rem] -rotate-1">
                             <p class="font-fun text-base sm:text-lg leading-snug">
                                 Halo! Aku <span class="text-[#D9473F]">Pita Otot</span>. Yuk kenalan sama otot kaki &amp; otot tanganmu!
                             </p>
