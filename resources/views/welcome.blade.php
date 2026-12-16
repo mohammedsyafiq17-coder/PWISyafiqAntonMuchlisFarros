@@ -110,6 +110,12 @@
         .gallery > * { scroll-snap-align: center; }
     </style>
 </head>
+@php
+    $ebookPath = 'ebook/Petualangan-Otot-Raka-dan-Naya.pdf';
+    $ebookName = 'Petualangan Otot Raka dan Naya.pdf';
+    $ebookFile = public_path($ebookPath);
+    $ebookSize = is_file($ebookFile) ? number_format(filesize($ebookFile) / 1048576, 1, ',', '.') . ' MB' : null;
+@endphp
 <body class="min-h-screen flex flex-col">
 
     {{-- ======================= NAVBAR ======================= --}}
@@ -129,6 +135,7 @@
                 <nav class="hidden md:flex items-center gap-1 font-extrabold text-[#5C4633]">
                     <a href="#buku" class="px-4 py-2 rounded-full hover:bg-[#F5E3CC] transition">Cerita Buku</a>
                     <a href="#materi" class="px-4 py-2 rounded-full hover:bg-[#F5E3CC] transition">Materi</a>
+                    <a href="#ebook" class="px-4 py-2 rounded-full hover:bg-[#F5E3CC] transition">E-book</a>
                     <a href="#cara-bermain" class="px-4 py-2 rounded-full hover:bg-[#F5E3CC] transition">Cara Bermain</a>
                     <a href="#leaderboard" class="px-4 py-2 rounded-full hover:bg-[#F5E3CC] transition">Papan Juara</a>
                 </nav>
@@ -174,6 +181,7 @@
                     <div class="flex flex-wrap gap-4 pt-1">
                         <a href="#cara-bermain" class="btn btn-red text-lg">🎮 Cara Bermain</a>
                         <a href="#leaderboard" class="btn btn-white text-lg">⭐ Lihat Skor</a>
+                        <a href="{{ asset($ebookPath) }}" download="{{ $ebookName }}" class="btn btn-gold text-lg">📖 Unduh E-book</a>
                     </div>
 
                     {{-- Statistik dari database --}}
@@ -249,6 +257,21 @@
                         </figcaption>
                     </figure>
                 @endforeach
+            </div>
+            {{-- Unduh e-book --}}
+            <div id="ebook" class="scroll-mt-28 card mt-2 px-5 sm:px-8 py-6 flex flex-col sm:flex-row items-center gap-5 text-center sm:text-left">
+                <div class="w-16 h-16 shrink-0 rounded-2xl bg-[#FCE3DE] flex items-center justify-center text-4xl shadow-[inset_0_-5px_0_#F3B9AE]">📖</div>
+                <div class="flex-1">
+                    <h3 class="font-fun text-2xl">Baca bukunya di rumah, yuk!</h3>
+                    <p class="text-sm font-bold text-[#5C4633] mt-1">
+                        Unduh e-book <strong>Petualangan Otot Raka &amp; Naya</strong> (PDF, 5 halaman{{ $ebookSize ? ', ' . $ebookSize : '' }}).
+                        Gambar <em>SCAN ME!</em> di dalamnya bisa langsung di-scan dengan aplikasi Anatomi Otot.
+                    </p>
+                </div>
+                <div class="flex flex-wrap justify-center gap-3 shrink-0">
+                    <a href="{{ asset($ebookPath) }}" target="_blank" rel="noopener" class="btn btn-white">👀 Lihat</a>
+                    <a href="{{ asset($ebookPath) }}" download="{{ $ebookName }}" class="btn btn-red">⬇️ Unduh PDF</a>
+                </div>
             </div>
         </section>
 
