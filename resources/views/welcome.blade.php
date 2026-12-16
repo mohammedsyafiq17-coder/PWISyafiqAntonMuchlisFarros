@@ -117,6 +117,7 @@
 
                 <nav class="hidden md:flex items-center gap-1 font-extrabold text-[#5C4633]">
                     <a href="#buku" class="px-4 py-2 rounded-full hover:bg-[#F5E3CC] transition">Cerita Buku</a>
+                    <a href="#materi" class="px-4 py-2 rounded-full hover:bg-[#F5E3CC] transition">Materi</a>
                     <a href="#cara-bermain" class="px-4 py-2 rounded-full hover:bg-[#F5E3CC] transition">Cara Bermain</a>
                     <a href="#leaderboard" class="px-4 py-2 rounded-full hover:bg-[#F5E3CC] transition">Papan Juara</a>
                 </nav>
@@ -154,9 +155,9 @@
                     </h1>
 
                     <p class="text-[#5C4633] text-base sm:text-lg font-bold leading-relaxed max-w-xl">
-                        Arahkan kamera aplikasi <strong class="text-[#3A2418]">Anatomi Otot</strong> ke QR di halaman buku cerita.
-                        Otot 3D akan muncul, bisa diputar, dan setiap bagiannya bisa diketuk untuk mengenal namanya.
-                        Setelah itu, uji pemahamanmu lewat kuis bersama <strong class="text-[#D9473F]">Pita Otot</strong>!
+                        Kenali <strong class="text-[#3A2418]">otot kaki</strong> yang membuat kita bisa melangkah, berlari, dan melompat,
+                        serta <strong class="text-[#3A2418]">otot tangan</strong> yang membantu kita meraih, melempar, dan menangkap.
+                        Scan gambar <em>SCAN ME!</em> di buku, putar otot 3D-nya, lalu jawab kuis bersama <strong class="text-[#D9473F]">Pita Otot</strong>!
                     </p>
 
                     <div class="flex flex-wrap gap-4 pt-1">
@@ -185,9 +186,9 @@
                     <div class="absolute inset-6 rounded-full bg-[#FFFDF8]/70 blur-3xl" aria-hidden="true"></div>
 
                     <div class="relative card p-3 rotate-[2.5deg] max-w-lg mx-auto">
-                        <img src="{{ asset('images/story-5.png') }}" alt="Halaman buku Raka dan Naya"
+                        <img src="{{ asset('images/story-3.png') }}" alt="Naya bermain lempar-tangkap bola"
                              class="w-full h-auto rounded-[20px]" onerror="this.closest('.card').style.display='none'">
-                        <span class="chip chip-red absolute -top-3 right-6">HALAMAN 5</span>
+                        <span class="chip chip-red absolute -top-3 right-6">HALAMAN 3</span>
                     </div>
 
                     <div class="relative -mt-24 sm:-mt-28 flex items-end gap-2 max-w-lg mx-auto">
@@ -208,21 +209,72 @@
             <div class="text-center mb-8">
                 <span class="chip chip-red">📚 ISI BUKU</span>
                 <h2 class="font-fun text-3xl sm:text-5xl mt-4">Intip halaman buku <span class="text-[#D9473F]">Raka & Naya</span></h2>
-                <p class="font-bold text-[#8C6A4A] mt-2">Belajar tentang kontraksi, relaksasi, dan cara merawat otot lewat cerita sehari-hari.</p>
+                <p class="font-bold text-[#8C6A4A] mt-2">Ikuti Raka dan Naya bermain di halaman rumah sambil mengenal otot kaki dan otot tangan.</p>
             </div>
 
             <div class="gallery flex gap-6 overflow-x-auto pb-8 pt-2 px-1">
-                @foreach ([1, 2, 3, 4, 5] as $page)
+                @php
+                    $pages = [
+                        1 => ['Pemanasan dulu!', 'Raka dan Naya meregangkan badan dan menyapa Pita Otot.', '🤸'],
+                        2 => ['Hup, melompat!', 'Otot kaki membantu Raka melangkah, berlari, dan melompat.', '🦵'],
+                        3 => ['Tangkap bolanya!', 'Otot tangan membantu Naya melempar dan menangkap bola.', '💪'],
+                        4 => ['Kerja sama', 'Otot kaki dan otot tangan bekerja sama, permainan makin seru.', '🤝'],
+                        5 => ['Waktunya istirahat', 'Saat otot lelah: istirahat, minum air, dan makan buah.', '🍎'],
+                    ];
+                @endphp
+                @foreach ($pages as $page => [$pageTitle, $pageText, $pageIcon])
                     <figure class="card p-3 shrink-0 w-[78%] sm:w-[46%] lg:w-[31%] {{ $page % 2 ? 'rotate-[-1.2deg]' : 'rotate-[1.2deg]' }}">
                         <img src="{{ asset('images/story-' . $page . '.png') }}" alt="Halaman buku {{ $page }}" loading="lazy"
                              class="w-full aspect-[4/3] object-cover rounded-[18px] bg-[#F5E3CC]"
                              onerror="this.closest('figure').style.display='none'">
-                        <figcaption class="flex items-center justify-between px-2 pt-3">
-                            <span class="font-fun text-lg">Halaman {{ $page }}</span>
-                            <span class="text-sm">{{ ['🦵', '💪', '🏃', '😮‍💨', '🍎'][$page - 1] }}</span>
+                        <figcaption class="px-2 pt-3">
+                            <div class="flex items-center justify-between gap-2">
+                                <span class="font-fun text-lg">{{ $pageIcon }} {{ $pageTitle }}</span>
+                                <span class="text-xs font-extrabold text-[#8C6A4A] whitespace-nowrap">Hal. {{ $page }}</span>
+                            </div>
+                            <p class="text-sm font-bold text-[#5C4633] mt-1">{{ $pageText }}</p>
                         </figcaption>
                     </figure>
                 @endforeach
+            </div>
+        </section>
+
+        {{-- ======================= MATERI OTOT ======================= --}}
+        <section id="materi" class="scroll-mt-28 max-w-6xl mx-auto px-4 sm:px-6 py-12">
+            <div class="text-center mb-14">
+                <span class="chip chip-gold">💡 MATERI BUKU</span>
+                <h2 class="font-fun text-3xl sm:text-5xl mt-4">Kenalan dengan <span class="text-[#D9473F]">ototmu</span></h2>
+                <p class="font-bold text-[#8C6A4A] mt-2">Ringkasan materi yang dijelaskan Pita Otot di dalam buku</p>
+            </div>
+
+            @php
+                $materi = [
+                    ['🦵', 'Otot Kaki', 'Membantu kita <strong>melangkah, berlari, dan melompat</strong> dengan kuat, seperti Raka saat melompati batu loncatan.', ['Paha', 'Betis', 'Bokong']],
+                    ['💪', 'Otot Tangan', 'Membantu kita <strong>melambai, meraih, melempar, dan memegang</strong> benda dengan gesit, seperti Naya saat menangkap bola.', ['Bahu', 'Lengan atas', 'Lengan bawah']],
+                    ['🍎', 'Saat Otot Lelah', 'Setelah lama bermain, otot butuh <strong>istirahat</strong>. Minum air dan makan buah supaya siap bermain lagi besok!', ['Istirahat', 'Minum air', 'Makan buah']],
+                ];
+            @endphp
+
+            <div class="grid sm:grid-cols-3 gap-10 sm:gap-6">
+                @foreach ($materi as [$icon, $title, $text, $tags])
+                    <div class="card cloud px-6 pt-8 pb-7">
+                        <div class="w-16 h-16 rounded-2xl bg-[#F5E3CC] flex items-center justify-center text-4xl mb-4 shadow-[inset_0_-5px_0_#E3CBAE]">{{ $icon }}</div>
+                        <h3 class="font-fun text-2xl mb-2">{{ $title }}</h3>
+                        <p class="text-sm font-bold text-[#5C4633] leading-relaxed mb-4">{!! $text !!}</p>
+                        <div class="flex flex-wrap gap-2">
+                            @foreach ($tags as $tag)
+                                <span class="text-xs font-extrabold text-[#9E2B25] bg-[#FCE3DE] rounded-full px-3 py-1">{{ $tag }}</span>
+                            @endforeach
+                        </div>
+                    </div>
+                @endforeach
+            </div>
+
+            <div class="card mt-10 px-6 py-5 flex flex-col sm:flex-row items-center gap-4 text-center sm:text-left">
+                <img src="{{ asset('images/pita-otot-celebrate.png') }}" alt="" class="w-20 h-20 object-contain" onerror="this.style.display='none'">
+                <p class="font-fun text-lg sm:text-xl">
+                    Otot kaki dan otot tangan <span class="text-[#D9473F]">bekerja sama</span> supaya kita bisa bermain dengan seru. Jaga ototmu, ya!
+                </p>
             </div>
         </section>
 
@@ -237,7 +289,7 @@
             @php
                 $steps = [
                     ['1', 'Masukkan namamu', 'Buka aplikasi Anatomi Otot di Android, lalu tulis nama penjelajahmu di halaman utama.', '✏️', 'chip-red'],
-                    ['2', 'Scan buku & ketuk otot', 'Tekan <strong>Ayo scan buku!</strong> dan arahkan kamera ke QR di buku. Ketuk bagian otot yang berwarna untuk mengenal namanya.', '📷', 'chip-gold'],
+                    ['2', 'Scan buku & ketuk otot', 'Tekan <strong>Ayo scan buku!</strong> dan arahkan kamera ke gambar <em>SCAN ME!</em> di buku. Ketuk bagian otot yang berwarna untuk mengenal namanya.', '📷', 'chip-gold'],
                     ['3', 'Jawab kuis & cek skor', 'Tekan <strong>Ayo jawab kuis!</strong> dan jawab pertanyaan dari Pita Otot. Skormu langsung tersimpan di papan juara!', '🏆', 'chip-green'],
                 ];
             @endphp
