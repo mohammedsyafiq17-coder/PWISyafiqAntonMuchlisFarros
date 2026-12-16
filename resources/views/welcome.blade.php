@@ -182,7 +182,7 @@
                 </div>
 
                 {{-- Ilustrasi: halaman buku + Pita Otot --}}
-                <div class="lg:col-span-6 relative max-w-lg w-full mx-auto pb-24 sm:pb-20">
+                <div class="lg:col-span-6 relative max-w-lg w-full mx-auto pb-28 sm:pb-24">
                     <div class="absolute inset-6 rounded-full bg-[#FFFDF8]/70 blur-3xl" aria-hidden="true"></div>
 
                     <div class="relative card p-3 rotate-[2deg]">
@@ -196,7 +196,7 @@
                         <img src="{{ asset('images/pita-otot-wave.png') }}" alt="Pita Otot melambai"
                              class="bob shrink-0 w-32 h-32 sm:w-48 sm:h-48 object-cover -ml-3 sm:-ml-10 drop-shadow-[0_10px_8px_rgba(120,70,30,.25)]"
                              onerror="this.style.display='none'">
-                        <div class="card cloud px-5 py-3 mb-2 max-w-[15rem] -rotate-1">
+                        <div class="card cloud px-5 py-3 mb-1 max-w-[16rem] -rotate-1">
                             <p class="font-fun text-base sm:text-lg leading-snug">
                                 Halo! Aku <span class="text-[#D9473F]">Pita Otot</span>. Yuk kenalan sama otot kaki &amp; otot tanganmu!
                             </p>
@@ -214,7 +214,7 @@
                 <p class="font-bold text-[#8C6A4A] mt-2">Ikuti Raka dan Naya bermain di halaman rumah sambil mengenal otot kaki dan otot tangan.</p>
             </div>
 
-            <div class="gallery flex gap-6 overflow-x-auto pb-8 pt-2 px-1">
+            <div class="gallery flex items-stretch gap-6 overflow-x-auto pb-8 pt-3 px-2">
                 @php
                     $pages = [
                         1 => ['Pemanasan dulu!', 'Raka dan Naya meregangkan badan dan menyapa Pita Otot.', '🤸'],
@@ -225,11 +225,11 @@
                     ];
                 @endphp
                 @foreach ($pages as $page => [$pageTitle, $pageText, $pageIcon])
-                    <figure class="card p-3 shrink-0 w-[78%] sm:w-[46%] lg:w-[31%] {{ $page % 2 ? 'rotate-[-1.2deg]' : 'rotate-[1.2deg]' }}">
+                    <figure class="card p-3 shrink-0 flex flex-col w-[78%] sm:w-[46%] lg:w-[31%] {{ $page % 2 ? 'rotate-[-1deg]' : 'rotate-[1deg]' }}">
                         <img src="{{ asset('images/story-' . $page . '.png') }}" alt="Halaman buku {{ $page }}" loading="lazy"
                              class="w-full aspect-[4/3] object-cover rounded-[18px] bg-[#F5E3CC]"
                              onerror="this.closest('figure').style.display='none'">
-                        <figcaption class="px-2 pt-3">
+                        <figcaption class="px-2 pt-3 pb-1 flex-1">
                             <div class="flex items-center justify-between gap-2">
                                 <span class="font-fun text-lg">{{ $pageIcon }} {{ $pageTitle }}</span>
                                 <span class="text-xs font-extrabold text-[#8C6A4A] whitespace-nowrap">Hal. {{ $page }}</span>
@@ -273,7 +273,7 @@
             </div>
 
             <div class="card mt-10 px-6 py-5 flex flex-col sm:flex-row items-center gap-4 text-center sm:text-left">
-                <img src="{{ asset('images/pita-otot-celebrate.png') }}" alt="" class="w-20 h-20 object-contain" onerror="this.style.display='none'">
+                <img src="{{ asset('images/pita-otot-celebrate.png') }}" alt="" class="w-24 h-24 shrink-0 object-cover scale-125 bob" onerror="this.style.display='none'">
                 <p class="font-fun text-lg sm:text-xl">
                     Otot kaki dan otot tangan <span class="text-[#D9473F]">bekerja sama</span> supaya kita bisa bermain dengan seru. Jaga ototmu, ya!
                 </p>
@@ -323,7 +323,7 @@
 
                 @if ($leaderboard->isEmpty())
                     <div class="rounded-3xl bg-[#FBF1E4] p-8 flex flex-col sm:flex-row items-center gap-6 text-center sm:text-left">
-                        <img src="{{ asset('images/pita-otot-think.png') }}" alt="" class="w-32 bob" onerror="this.style.display='none'">
+                        <img src="{{ asset('images/pita-otot-think.png') }}" alt="" class="w-40 h-40 object-cover scale-110 bob" onerror="this.style.display='none'">
                         <div>
                             <p class="font-fun text-2xl mb-1">Belum ada skor yang masuk!</p>
                             <p class="font-bold text-[#8C6A4A]">Mainkan aplikasi Anatomi Otot di ponselmu, scan bukunya, lalu selesaikan kuis untuk tampil di sini.</p>
@@ -365,19 +365,19 @@
                     @if ($rest->isNotEmpty())
                         <div class="space-y-3">
                             @foreach ($rest as $index => $player)
-                                <div class="flex items-center justify-between gap-4 rounded-2xl bg-[#FBF1E4] px-4 py-3">
-                                    <div class="flex items-center gap-4 min-w-0">
-                                        <div class="w-11 h-11 shrink-0 rounded-full bg-[#FFFDF8] shadow-[0_4px_0_#E3CBAE] font-fun text-lg flex items-center justify-center text-[#8C6A4A]">
+                                <div class="flex items-center justify-between gap-3 sm:gap-4 rounded-2xl bg-[#FBF1E4] px-3 sm:px-4 py-3">
+                                    <div class="flex items-center gap-3 sm:gap-4 min-w-0">
+                                        <div class="w-10 h-10 sm:w-11 sm:h-11 shrink-0 rounded-full bg-[#FFFDF8] shadow-[0_4px_0_#E3CBAE] font-fun text-lg flex items-center justify-center text-[#8C6A4A]">
                                             {{ $index + 4 }}
                                         </div>
                                         <div class="min-w-0">
                                             <div class="font-fun text-lg truncate">{{ $player->player_name }}</div>
-                                            <div class="text-xs font-extrabold text-[#8C6A4A]">
-                                                {{ $player->total_muscles }} otot • {{ $player->sessions_played }} sesi • terbaik {{ $player->best_stars }}⭐
+                                            <div class="text-[11px] sm:text-xs font-extrabold text-[#8C6A4A] truncate">
+                                                {{ $player->sessions_played }} sesi • terbaik {{ $player->best_stars }}⭐<span class="hidden sm:inline"> • {{ $player->total_muscles }} otot</span>
                                             </div>
                                         </div>
                                     </div>
-                                    <span class="chip chip-green !text-sm shrink-0">{{ number_format($player->total_score) }} poin</span>
+                                    <span class="chip chip-green !text-xs sm:!text-sm !px-3 sm:!px-4 shrink-0 whitespace-nowrap">{{ number_format($player->total_score) }} poin</span>
                                 </div>
                             @endforeach
                         </div>
@@ -388,27 +388,26 @@
                 @if ($recentHistories->isNotEmpty())
                     <div class="mt-10 pt-8 border-t-[3px] border-dashed border-[#E3CBAE]">
                         <h3 class="font-fun text-2xl mb-4">🕒 Riwayat skor terbaru</h3>
-                        <div class="overflow-x-auto">
-                            <table class="w-full text-left text-sm border-separate border-spacing-y-2">
-                                <thead>
-                                    <tr class="text-[#8C6A4A] text-xs uppercase tracking-wider">
-                                        <th class="px-4 py-1">Pemain</th>
-                                        <th class="px-4 py-1">Skor</th>
-                                        <th class="px-4 py-1">Bintang</th>
-                                        <th class="px-4 py-1 text-right">Waktu</th>
-                                    </tr>
-                                </thead>
-                                <tbody class="font-bold">
-                                    @foreach ($recentHistories as $row)
-                                        <tr class="bg-[#FBF1E4]">
-                                            <td class="px-4 py-3 rounded-l-2xl">{{ $row->player_name }}</td>
-                                            <td class="px-4 py-3 text-[#D9473F]">+{{ $row->score }}</td>
-                                            <td class="px-4 py-3 whitespace-nowrap">{{ str_repeat('⭐', max(1, $row->stars)) }}</td>
-                                            <td class="px-4 py-3 rounded-r-2xl text-right text-[#8C6A4A] text-xs whitespace-nowrap">{{ $row->created_at->locale('id')->diffForHumans() }}</td>
-                                        </tr>
-                                    @endforeach
-                                </tbody>
-                            </table>
+                        {{-- Header kolom (hanya di layar lebar) --}}
+                        <div class="hidden sm:grid grid-cols-[1fr_6rem_7rem_9rem] gap-4 px-4 pb-1 text-[#8C6A4A] text-xs font-extrabold uppercase tracking-wider">
+                            <span>Pemain</span><span>Skor</span><span>Bintang</span><span class="text-right">Waktu</span>
+                        </div>
+                        <div class="space-y-2">
+                            @foreach ($recentHistories as $row)
+                                <div class="rounded-2xl bg-[#FBF1E4] px-4 py-3 font-bold text-sm
+                                            flex items-center justify-between gap-3
+                                            sm:grid sm:grid-cols-[1fr_6rem_7rem_9rem] sm:gap-4">
+                                    <div class="min-w-0">
+                                        <div class="truncate">{{ $row->player_name }}</div>
+                                        <div class="sm:hidden text-[11px] font-extrabold text-[#8C6A4A]">{{ $row->created_at->locale('id')->diffForHumans() }}</div>
+                                    </div>
+                                    <div class="flex items-center gap-3 shrink-0 sm:contents">
+                                        <span class="text-[#D9473F] w-12 text-right sm:w-auto sm:text-left">+{{ $row->score }}</span>
+                                        <span class="whitespace-nowrap text-xs sm:text-sm w-14 sm:w-auto">{{ str_repeat('⭐', max(1, $row->stars)) }}</span>
+                                    </div>
+                                    <span class="hidden sm:block text-right text-[#8C6A4A] text-xs whitespace-nowrap">{{ $row->created_at->locale('id')->diffForHumans() }}</span>
+                                </div>
+                            @endforeach
                         </div>
                     </div>
                 @endif
@@ -422,7 +421,7 @@
         <div class="bg-[#D9473F] text-white">
             <div class="max-w-6xl mx-auto px-4 sm:px-6 py-8 flex flex-col sm:flex-row items-center justify-between gap-4">
                 <div class="flex items-center gap-4">
-                    <img src="{{ asset('images/pita-otot-celebrate.png') }}" alt="" class="w-16 h-16 object-contain" onerror="this.style.display='none'">
+                    <img src="{{ asset('images/pita-otot-celebrate.png') }}" alt="" class="w-20 h-20 shrink-0 object-cover scale-125" onerror="this.style.display='none'">
                     <div>
                         <p class="font-fun text-xl">Anatomi Otot Raka & Naya</p>
                         <p class="text-sm font-bold text-[#FFE3DC]">Buku Edukasi AR • Kelompok 41</p>
