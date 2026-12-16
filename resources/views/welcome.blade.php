@@ -107,7 +107,7 @@
             <div class="max-w-6xl mx-auto px-4 sm:px-6 h-20 flex items-center justify-between gap-4">
                 <a href="#" class="flex items-center gap-3">
                     <span class="w-12 h-12 rounded-2xl bg-[#D9473F] shadow-[0_4px_0_#9E2B25] flex items-center justify-center overflow-hidden">
-                        <img src="{{ asset('images/pita-otot-wave.png') }}" alt="" class="w-11 h-11 object-contain translate-y-1" onerror="this.replaceWith('💪')">
+                        <img src="{{ asset('images/pita-otot-wave.png') }}" alt="" class="w-12 h-12 object-cover scale-125 translate-y-1" onerror="this.replaceWith('💪')">
                     </span>
                     <span class="leading-none">
                         <span class="font-fun text-xl sm:text-2xl text-[#D9473F] block">Anatomi Otot</span>
@@ -182,21 +182,23 @@
                 </div>
 
                 {{-- Ilustrasi: halaman buku + Pita Otot --}}
-                <div class="lg:col-span-6 relative">
+                <div class="lg:col-span-6 relative max-w-lg w-full mx-auto pb-24 sm:pb-20">
                     <div class="absolute inset-6 rounded-full bg-[#FFFDF8]/70 blur-3xl" aria-hidden="true"></div>
 
-                    <div class="relative card p-3 rotate-[2.5deg] max-w-lg mx-auto">
+                    <div class="relative card p-3 rotate-[2deg]">
                         <img src="{{ asset('images/story-3.png') }}" alt="Naya bermain lempar-tangkap bola"
                              class="w-full h-auto rounded-[20px]" onerror="this.closest('.card').style.display='none'">
                         <span class="chip chip-red absolute -top-3 right-6">HALAMAN 3</span>
                     </div>
 
-                    <div class="relative -mt-24 sm:-mt-28 flex items-end gap-2 max-w-lg mx-auto">
+                    {{-- Pita Otot berdiri di pojok kiri bawah, balon kata di luar gambar --}}
+                    <div class="absolute bottom-0 left-0 right-0 flex items-end gap-1 sm:gap-2">
                         <img src="{{ asset('images/pita-otot-wave.png') }}" alt="Pita Otot melambai"
-                             class="bob w-36 sm:w-44 drop-shadow-[0_10px_8px_rgba(120,70,30,.25)] -ml-2 sm:-ml-6" onerror="this.style.display='none'">
-                        <div class="card cloud px-5 py-4 mb-6 max-w-[16rem]">
+                             class="bob shrink-0 w-32 h-32 sm:w-48 sm:h-48 object-cover -ml-3 sm:-ml-10 drop-shadow-[0_10px_8px_rgba(120,70,30,.25)]"
+                             onerror="this.style.display='none'">
+                        <div class="card cloud px-5 py-3 mb-2 max-w-[15rem] -rotate-1">
                             <p class="font-fun text-base sm:text-lg leading-snug">
-                                Halo! Aku <span class="text-[#D9473F]">Pita Otot</span>. Yuk kenalan sama otot-otot di tubuhmu!
+                                Halo! Aku <span class="text-[#D9473F]">Pita Otot</span>. Yuk kenalan sama otot kaki &amp; otot tanganmu!
                             </p>
                         </div>
                     </div>
